@@ -11,7 +11,7 @@
       --gold: #f7d27c;
       --gold-deep: #d49f35;
       --cream: #fff6e0;
-      --red-card: rgba(118, 12, 16, 0.78);
+      --red-card: rgba(105, 10, 14, 0.74);
     }
 
     * {
@@ -29,8 +29,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 58px 20px 28px;
       overflow-x: hidden;
+      position: relative;
+      cursor: crosshair;
     }
 
     canvas#fireworks {
@@ -38,6 +40,73 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
+    }
+
+    canvas#blossoms {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .mai-branch {
+      position: fixed;
+      top: -8px;
+      width: min(330px, 34vw);
+      height: auto;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+      transform-origin: top left;
+      animation: branchSwayLeft 6s ease-in-out infinite;
+    }
+
+    .mai-branch.left {
+      left: -8px;
+    }
+
+    .mai-branch.right {
+      right: -8px;
+      transform-origin: top right;
+      animation: branchSwayRight 6.8s ease-in-out infinite;
+    }
+
+    @keyframes branchSwayLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.4deg); }
+    }
+
+    @keyframes branchSwayRight {
+      0%, 100% { transform: scaleX(-1) rotate(0deg); }
+      50% { transform: scaleX(-1) rotate(2.4deg); }
+    }
+
+    .audio-hint {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: linear-gradient(135deg, rgba(163, 21, 25, 0.94), rgba(92, 10, 13, 0.94));
+      border: 1.5px solid var(--gold);
+      color: var(--cream);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      cursor: pointer;
+    }
+
+    .audio-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-16px);
     }
 
     .container {
@@ -51,7 +120,8 @@
       padding: 36px 24px;
       text-align: center;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 6px rgba(247, 210, 124, 0.14);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .badge {
@@ -79,14 +149,14 @@
     .subtitle {
       font-size: 1.05rem;
       color: #fde8b2;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .time-box {
@@ -123,7 +193,7 @@
       border: 1px solid rgba(247, 210, 124, 0.35);
       font-size: 0.95rem;
       color: #ffe9b8;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .schedule {
@@ -177,6 +247,66 @@
       letter-spacing: 0.5px;
     }
 
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-tet {
+      appearance: none;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, #b81d24 0%, #7d0c11 100%);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 246, 224, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-tet:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #d3252d 0%, #961016 100%);
+      box-shadow: 0 8px 22px rgba(247, 210, 124, 0.28);
+    }
+
+    .btn-tet:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-tet.is-on {
+      background: linear-gradient(180deg, #e5b94d 0%, #b8821d 100%);
+      color: #460508;
+      border-color: #fff1b8;
+    }
+
+    .btn-tet.is-muted {
+      background: linear-gradient(180deg, #5a2224 0%, #3a1214 100%);
+      color: #e6c9c9;
+      border-color: rgba(247, 210, 124, 0.45);
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 1.7s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(247, 210, 124, 0.55), 0 6px 16px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(247, 210, 124, 0), 0 6px 22px rgba(247, 210, 124, 0.45); }
+    }
+
+    .tap-tip {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: rgba(255, 233, 184, 0.78);
+    }
+
     .celebrate {
       font-size: clamp(1.5rem, 4vw, 2.2rem);
       color: var(--gold);
@@ -185,18 +315,144 @@
       display: none;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
+      body {
+        padding: 54px 12px 20px;
+      }
+      .mai-branch {
+        width: min(165px, 38vw);
+      }
+      .audio-hint {
+        font-size: 0.78rem;
+        padding: 7px 14px;
+      }
       .countdown {
         grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
       }
       .container {
         padding: 26px 16px;
+      }
+      .btn-tet {
+        font-size: 0.86rem;
+        padding: 9px 14px;
       }
     }
   </style>
 </head>
 <body>
   <canvas id="fireworks"></canvas>
+
+  <!-- Cành Hoa Mai Vàng trang trí 2 góc trên -->
+  <svg class="mai-branch left" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="maiPetalGradL" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#fff07a"/>
+        <stop offset="55%" stop-color="#ffca28"/>
+        <stop offset="100%" stop-color="#f59e0b"/>
+      </radialGradient>
+      <g id="maiFlowerL">
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradL)" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradL)" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradL)" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradL)" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradL)" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="4.5" fill="#d9480f"/>
+        <circle cx="0" cy="-6" r="1.2" fill="#ffe066"/>
+        <circle cx="5.7" cy="-1.8" r="1.2" fill="#ffe066"/>
+        <circle cx="3.5" cy="4.8" r="1.2" fill="#ffe066"/>
+        <circle cx="-3.5" cy="4.8" r="1.2" fill="#ffe066"/>
+        <circle cx="-5.7" cy="-1.8" r="1.2" fill="#ffe066"/>
+      </g>
+    </defs>
+    <!-- Cành gỗ -->
+    <path d="M-8 14 C 45 28, 86 68, 138 78 C 185 88, 224 62, 278 44" stroke="#4a2511" stroke-width="9" stroke-linecap="round"/>
+    <path d="M58 46 C 72 86, 62 126, 44 176" stroke="#5c2f16" stroke-width="6" stroke-linecap="round"/>
+    <path d="M120 74 C 148 112, 168 142, 212 162" stroke="#5c2f16" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M188 73 C 204 102, 232 108, 268 112" stroke="#68371b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M116 70 C 128 38, 152 24, 184 18" stroke="#68371b" stroke-width="4" stroke-linecap="round"/>
+    <!-- Lá non mùa xuân -->
+    <path d="M88 60 Q 108 42 114 58 Q 100 72 88 60 Z" fill="#5b9c31"/>
+    <path d="M214 66 Q 238 52 242 68 Q 226 78 214 66 Z" fill="#68ad39"/>
+    <path d="M54 128 Q 30 132 34 148 Q 52 146 54 128 Z" fill="#5b9c31"/>
+    <path d="M168 134 Q 186 120 194 134 Q 178 146 168 134 Z" fill="#68ad39"/>
+    <path d="M150 28 Q 162 10 174 22 Q 162 34 150 28 Z" fill="#68ad39"/>
+    <!-- Nụ mai vàng -->
+    <circle cx="96" cy="40" r="5" fill="#ffd43b"/>
+    <circle cx="242" cy="54" r="4.5" fill="#fcc419"/>
+    <circle cx="222" cy="166" r="4.5" fill="#ffd43b"/>
+    <circle cx="38" cy="186" r="4.5" fill="#fcc419"/>
+    <circle cx="282" cy="42" r="4" fill="#ffd43b"/>
+    <!-- Chùm hoa mai -->
+    <use href="#maiFlowerL" transform="translate(54, 48) scale(1.05)"/>
+    <use href="#maiFlowerL" transform="translate(122, 74) scale(1.18)"/>
+    <use href="#maiFlowerL" transform="translate(182, 22) scale(0.86)"/>
+    <use href="#maiFlowerL" transform="translate(198, 70) scale(1.0)"/>
+    <use href="#maiFlowerL" transform="translate(262, 48) scale(0.9)"/>
+    <use href="#maiFlowerL" transform="translate(256, 110) scale(0.82)"/>
+    <use href="#maiFlowerL" transform="translate(58, 118) scale(0.92)"/>
+    <use href="#maiFlowerL" transform="translate(46, 166) scale(0.85)"/>
+    <use href="#maiFlowerL" transform="translate(162, 128) scale(0.95)"/>
+    <use href="#maiFlowerL" transform="translate(204, 156) scale(0.88)"/>
+    <use href="#maiFlowerL" transform="translate(26, 86) scale(0.76)"/>
+    <use href="#maiFlowerL" transform="translate(148, 52) scale(0.72)"/>
+  </svg>
+
+  <svg class="mai-branch right" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="maiPetalGradR" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#fff07a"/>
+        <stop offset="55%" stop-color="#ffca28"/>
+        <stop offset="100%" stop-color="#f59e0b"/>
+      </radialGradient>
+      <g id="maiFlowerR">
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradR)" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradR)" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradR)" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradR)" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-11" rx="7.5" ry="10.5" fill="url(#maiPetalGradR)" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="4.5" fill="#d9480f"/>
+        <circle cx="0" cy="-6" r="1.2" fill="#ffe066"/>
+        <circle cx="5.7" cy="-1.8" r="1.2" fill="#ffe066"/>
+        <circle cx="3.5" cy="4.8" r="1.2" fill="#ffe066"/>
+        <circle cx="-3.5" cy="4.8" r="1.2" fill="#ffe066"/>
+        <circle cx="-5.7" cy="-1.8" r="1.2" fill="#ffe066"/>
+      </g>
+    </defs>
+    <path d="M-8 14 C 45 28, 86 68, 138 78 C 185 88, 224 62, 278 44" stroke="#4a2511" stroke-width="9" stroke-linecap="round"/>
+    <path d="M58 46 C 72 86, 62 126, 44 176" stroke="#5c2f16" stroke-width="6" stroke-linecap="round"/>
+    <path d="M120 74 C 148 112, 168 142, 212 162" stroke="#5c2f16" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M188 73 C 204 102, 232 108, 268 112" stroke="#68371b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M116 70 C 128 38, 152 24, 184 18" stroke="#68371b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M88 60 Q 108 42 114 58 Q 100 72 88 60 Z" fill="#5b9c31"/>
+    <path d="M214 66 Q 238 52 242 68 Q 226 78 214 66 Z" fill="#68ad39"/>
+    <path d="M54 128 Q 30 132 34 148 Q 52 146 54 128 Z" fill="#5b9c31"/>
+    <path d="M168 134 Q 186 120 194 134 Q 178 146 168 134 Z" fill="#68ad39"/>
+    <path d="M150 28 Q 162 10 174 22 Q 162 34 150 28 Z" fill="#68ad39"/>
+    <circle cx="96" cy="40" r="5" fill="#ffd43b"/>
+    <circle cx="242" cy="54" r="4.5" fill="#fcc419"/>
+    <circle cx="222" cy="166" r="4.5" fill="#ffd43b"/>
+    <circle cx="38" cy="186" r="4.5" fill="#fcc419"/>
+    <circle cx="282" cy="42" r="4" fill="#ffd43b"/>
+    <use href="#maiFlowerR" transform="translate(54, 48) scale(1.05)"/>
+    <use href="#maiFlowerR" transform="translate(122, 74) scale(1.18)"/>
+    <use href="#maiFlowerR" transform="translate(182, 22) scale(0.86)"/>
+    <use href="#maiFlowerR" transform="translate(198, 70) scale(1.0)"/>
+    <use href="#maiFlowerR" transform="translate(262, 48) scale(0.9)"/>
+    <use href="#maiFlowerR" transform="translate(256, 110) scale(0.82)"/>
+    <use href="#maiFlowerR" transform="translate(58, 118) scale(0.92)"/>
+    <use href="#maiFlowerR" transform="translate(46, 166) scale(0.85)"/>
+    <use href="#maiFlowerR" transform="translate(162, 128) scale(0.95)"/>
+    <use href="#maiFlowerR" transform="translate(204, 156) scale(0.88)"/>
+    <use href="#maiFlowerR" transform="translate(26, 86) scale(0.76)"/>
+    <use href="#maiFlowerR" transform="translate(148, 52) scale(0.72)"/>
+  </svg>
+
+  <canvas id="blossoms"></canvas>
+
+  <div class="audio-hint" id="audio-hint" role="button" tabindex="0">
+    🔊 Chạm màn hình hoặc bấm nút để nghe tiếng pháo nổ đùng đùng!
+  </div>
 
   <main class="container">
     <div class="badge">Xuân Đinh Mùi 2027</div>
@@ -244,6 +500,13 @@
     </section>
 
     <p class="wishes">Vạn Sự Như Ý &nbsp;•&nbsp; An Khang Thịnh Vượng</p>
+
+    <div class="controls">
+      <button type="button" class="btn-tet pulse-glow" id="btn-sound">🔊 Bật tiếng pháo</button>
+      <button type="button" class="btn-tet" id="btn-salvo">🎆 Bắn pháo hoa</button>
+      <button type="button" class="btn-tet" id="btn-firecracker">🧨 Đốt tràng pháo</button>
+    </div>
+    <p class="tap-tip">Mẹo: Chạm vào bất kỳ đâu trên màn hình để bắn pháo hoa đúng vị trí đó!</p>
   </main>
 
   <script>
@@ -256,10 +519,13 @@
     const elSeconds = document.getElementById("seconds");
     const elCountdown = document.getElementById("countdown");
     const elCelebrate = document.getElementById("celebrate");
+    const elAudioHint = document.getElementById("audio-hint");
+    const btnSound = document.getElementById("btn-sound");
+    const btnSalvo = document.getElementById("btn-salvo");
+    const btnFirecracker = document.getElementById("btn-firecracker");
 
     const pad = (n) => String(n).padStart(2, "0");
-
-    let fireworkActive = false;
+    let isNewYear = false;
 
     function updateCountdown() {
       const now = Date.now();
@@ -268,7 +534,7 @@
       if (diff <= 0) {
         elCountdown.style.display = "none";
         elCelebrate.style.display = "block";
-        fireworkActive = true;
+        isNewYear = true;
         return;
       }
 
@@ -286,57 +552,827 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Hiệu ứng hạt ánh kim nhẹ & pháo hoa khi đến Giao thừa
-    const canvas = document.getElementById("fireworks");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
+    // =========================================================================
+    // 1. Web Audio API - Tổng hợp tiếng pháo hoa & tràng pháo nổ đùng đùng
+    // =========================================================================
+    class FireworkAudio {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.compressor = null;
+        this.noiseBuffer = null;
+        this.userMuted = false;
+        this.audioReady = false;
+        this.firecrackerTimers = [];
+      }
 
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
+      ensureContext() {
+        if (this.ctx) return this.ctx;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
 
-    function spawnBurst() {
-      const x = Math.random() * canvas.width;
-      const y = Math.random() * (canvas.height * 0.55);
-      const count = 28;
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count;
-        const speed = 1.5 + Math.random() * 3.5;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          size: 2 + Math.random() * 2,
-          color: Math.random() > 0.4 ? "#f7d27c" : "#ff6b6b"
-        });
+        this.ctx = new AudioCtx();
+        this.compressor = this.ctx.createDynamicsCompressor();
+        this.compressor.threshold.setValueAtTime(-16, this.ctx.currentTime);
+        this.compressor.knee.setValueAtTime(18, this.ctx.currentTime);
+        this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
+        this.compressor.attack.setValueAtTime(0.003, this.ctx.currentTime);
+        this.compressor.release.setValueAtTime(0.18, this.ctx.currentTime);
+
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(this.userMuted ? 0 : 0.78, this.ctx.currentTime);
+
+        this.masterGain.connect(this.compressor);
+        this.compressor.connect(this.ctx.destination);
+
+        // Tạo buffer nhiễu trắng 2 giây dùng lại cho mọi tiếng nổ/xé gió
+        const sampleRate = this.ctx.sampleRate;
+        const length = sampleRate * 2;
+        this.noiseBuffer = this.ctx.createBuffer(1, length, sampleRate);
+        const data = this.noiseBuffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return this.ctx;
+      }
+
+      async unlock(forceUnmute = false) {
+        if (forceUnmute) this.userMuted = false;
+        const ctx = this.ensureContext();
+        if (!ctx) return false;
+        if (ctx.state === "suspended") {
+          try {
+            await ctx.resume();
+          } catch (_) {
+            return false;
+          }
+        }
+        this.audioReady = ctx.state === "running";
+        if (this.masterGain) {
+          this.masterGain.gain.setValueAtTime(this.userMuted ? 0 : 0.78, ctx.currentTime);
+        }
+        updateAudioUI();
+        return this.audioReady;
+      }
+
+      canPlay() {
+        return this.audioReady && !this.userMuted && this.ctx && this.ctx.state === "running" && !document.hidden;
+      }
+
+      toggleMute() {
+        if (!this.audioReady) {
+          return this.unlock(true);
+        }
+        this.userMuted = !this.userMuted;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.userMuted ? 0 : 0.78, this.ctx.currentTime, 0.02);
+        }
+        updateAudioUI();
+        return Promise.resolve(!this.userMuted);
+      }
+
+      playWhoosh() {
+        if (!this.canPlay()) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.setValueAtTime(3.2, now);
+        filter.frequency.setValueAtTime(350 + Math.random() * 140, now);
+        filter.frequency.exponentialRampToValueAtTime(1250 + Math.random() * 250, now + 0.32);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        src.start(now, Math.random() * 0.8, 0.38);
+      }
+
+      playBoom(intensity = 1) {
+        if (!this.canPlay()) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+        const vol = Math.min(1.4, Math.max(0.45, intensity));
+
+        // 1) Sub-bass "ĐÙNG!" sâu & chắc
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = "sine";
+        subOsc.frequency.setValueAtTime(135 + Math.random() * 18, now);
+        subOsc.frequency.exponentialRampToValueAtTime(26, now + 0.45);
+        subGain.gain.setValueAtTime(0.85 * vol, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+        subOsc.connect(subGain);
+        subGain.connect(this.masterGain);
+        subOsc.start(now);
+        subOsc.stop(now + 0.52);
+
+        // 2) Harmonic punch (triangle)
+        const punchOsc = ctx.createOscillator();
+        const punchGain = ctx.createGain();
+        punchOsc.type = "triangle";
+        punchOsc.frequency.setValueAtTime(92, now);
+        punchOsc.frequency.exponentialRampToValueAtTime(34, now + 0.24);
+        punchGain.gain.setValueAtTime(0.42 * vol, now);
+        punchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        punchOsc.connect(punchGain);
+        punchGain.connect(this.masterGain);
+        punchOsc.start(now);
+        punchOsc.stop(now + 0.28);
+
+        // 3) Tiếng rền nổ chính (lowpass noise sweep)
+        const roar = ctx.createBufferSource();
+        roar.buffer = this.noiseBuffer;
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(1650, now);
+        lp.frequency.exponentialRampToValueAtTime(140, now + 0.85);
+        const roarGain = ctx.createGain();
+        roarGain.gain.setValueAtTime(0.01, now);
+        roarGain.gain.linearRampToValueAtTime(0.75 * vol, now + 0.012);
+        roarGain.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+        roar.connect(lp);
+        lp.connect(roarGain);
+        roarGain.connect(this.masterGain);
+        roar.start(now, Math.random() * 0.5, 0.96);
+
+        // 4) Vọng âm xa (distant echo rumble)
+        const echoTime = now + 0.19 + Math.random() * 0.08;
+        const echo = ctx.createBufferSource();
+        echo.buffer = this.noiseBuffer;
+        const echoFilter = ctx.createBiquadFilter();
+        echoFilter.type = "lowpass";
+        echoFilter.frequency.setValueAtTime(380, echoTime);
+        echoFilter.frequency.exponentialRampToValueAtTime(95, echoTime + 0.6);
+        const echoGain = ctx.createGain();
+        echoGain.gain.setValueAtTime(0.001, echoTime);
+        echoGain.gain.linearRampToValueAtTime(0.24 * vol, echoTime + 0.04);
+        echoGain.gain.exponentialRampToValueAtTime(0.001, echoTime + 0.68);
+        echo.connect(echoFilter);
+        echoFilter.connect(echoGain);
+        echoGain.connect(this.masterGain);
+        echo.start(echoTime, Math.random() * 0.6, 0.72);
+
+        // 5) Đuôi nổ lách tách (crackle pops)
+        const crackles = 4 + Math.floor(Math.random() * 5);
+        for (let i = 0; i < crackles; i++) {
+          const t = now + 0.08 + Math.random() * 0.37;
+          const crack = ctx.createBufferSource();
+          crack.buffer = this.noiseBuffer;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2500 + Math.random() * 3000, t);
+          bp.Q.setValueAtTime(2.5, t);
+          const cg = ctx.createGain();
+          cg.gain.setValueAtTime(0.18 * vol, t);
+          cg.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          crack.connect(bp);
+          bp.connect(cg);
+          cg.connect(this.masterGain);
+          crack.start(t, Math.random() * 1.4, 0.055);
+        }
+      }
+
+      playFirecrackerPop(isBigCannon = false) {
+        if (isBigCannon) {
+          this.playBoom(1.25);
+          return;
+        }
+        if (!this.canPlay()) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+
+        // Sharp percussive snap ("tạch!")
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+
+        const hp = ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(750 + Math.random() * 500, now);
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(1900 + Math.random() * 1800, now);
+        bp.Q.setValueAtTime(1.1, now);
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.68, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.06 + Math.random() * 0.025);
+
+        src.connect(hp);
+        hp.connect(bp);
+        bp.connect(g);
+        g.connect(this.masterGain);
+        src.start(now, Math.random() * 1.5, 0.095);
+
+        // Short punchy low thump
+        const thump = ctx.createOscillator();
+        const tg = ctx.createGain();
+        thump.type = "triangle";
+        thump.frequency.setValueAtTime(170 + Math.random() * 55, now);
+        thump.frequency.exponentialRampToValueAtTime(48, now + 0.065);
+        tg.gain.setValueAtTime(0.36, now);
+        tg.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        thump.connect(tg);
+        tg.connect(this.masterGain);
+        thump.start(now);
+        thump.stop(now + 0.075);
+      }
+
+      playFirecrackerString(onSpark) {
+        const count = 24 + Math.floor(Math.random() * 7);
+        let elapsed = 0;
+        for (let i = 0; i < count; i++) {
+          const delay = elapsed;
+          const isAccent = i % 7 === 4;
+          const id = setTimeout(() => {
+            if (isAccent) {
+              this.playBoom(0.75);
+            } else {
+              this.playFirecrackerPop(false);
+            }
+            if (typeof onSpark === "function") {
+              onSpark(i % 2 === 0 ? "left" : "right", isAccent ? 1.5 : 1);
+            }
+          }, delay);
+          this.firecrackerTimers.push(id);
+          elapsed += 65 + Math.random() * 95;
+        }
+
+        // Kết thúc bằng 2 quả pháo đại "ĐÙNG - ĐÙNG!"
+        const end1 = setTimeout(() => {
+          this.playFirecrackerPop(true);
+          if (typeof onSpark === "function") onSpark("both", 2.2);
+          spawnRocket(window.innerWidth * 0.3, window.innerHeight * 0.28);
+        }, elapsed + 110);
+
+        const end2 = setTimeout(() => {
+          this.playFirecrackerPop(true);
+          if (typeof onSpark === "function") onSpark("both", 2.5);
+          spawnRocket(window.innerWidth * 0.7, window.innerHeight * 0.25);
+        }, elapsed + 390);
+
+        this.firecrackerTimers.push(end1, end2);
       }
     }
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (fireworkActive && Math.random() < 0.05) {
-        spawnBurst();
+    const audio = new FireworkAudio();
+
+    function updateAudioUI() {
+      if (!audio.audioReady) {
+        elAudioHint.classList.remove("hidden");
+        btnSound.textContent = "🔊 Bật tiếng pháo";
+        btnSound.classList.remove("is-on", "is-muted");
+        btnSound.classList.add("pulse-glow");
+      } else if (audio.userMuted) {
+        elAudioHint.classList.add("hidden");
+        btnSound.textContent = "🔇 Đã tắt tiếng";
+        btnSound.classList.remove("is-on", "pulse-glow");
+        btnSound.classList.add("is-muted");
+      } else {
+        elAudioHint.classList.add("hidden");
+        btnSound.textContent = "🔊 Tiếng pháo: BẬT";
+        btnSound.classList.remove("is-muted", "pulse-glow");
+        btnSound.classList.add("is-on");
       }
-      particles = particles.filter((p) => p.alpha > 0.02);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.04;
-        p.alpha -= 0.015;
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
+    }
+
+    // =========================================================================
+    // 2. Pháo hoa liên tục đa kiểu trên canvas#fireworks
+    // =========================================================================
+    const fwCanvas = document.getElementById("fireworks");
+    const fwCtx = fwCanvas.getContext("2d");
+
+    const tetPalettes = [
+      ["#ffd54f", "#fff176", "#ff9800"],
+      ["#ff4d4f", "#ffd54f", "#fff6e0"],
+      ["#ff6ec7", "#ffd54f", "#fff176"],
+      ["#4dd0e1", "#ffd54f", "#ffffff"],
+      ["#ff9800", "#ff4d4f", "#fff176"],
+      ["#ffd54f", "#4dd0e1", "#ff6ec7"]
+    ];
+
+    let rockets = [];
+    let fwParticles = [];
+    let flashes = [];
+
+    function resizeCanvases() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      fwCanvas.width = w;
+      fwCanvas.height = h;
+      blCanvas.width = w;
+      blCanvas.height = h;
+      initBlossoms();
+    }
+
+    class Rocket {
+      constructor(targetX, targetY) {
+        const w = fwCanvas.width;
+        const h = fwCanvas.height;
+        this.x = w * (0.12 + Math.random() * 0.76);
+        this.y = h + 10;
+        this.targetX = targetX !== undefined ? targetX : w * (0.12 + Math.random() * 0.76);
+        this.targetY = targetY !== undefined ? targetY : h * (0.12 + Math.random() * 0.43);
+
+        const distX = this.targetX - this.x;
+        const distY = this.targetY - this.y;
+        const dist = Math.hypot(distX, distY) || 1;
+        const speed = 10 + Math.random() * 4.5;
+
+        this.vx = (distX / dist) * speed;
+        this.vy = (distY / dist) * speed;
+        this.trail = [];
+        this.palette = tetPalettes[Math.floor(Math.random() * tetPalettes.length)];
+        this.exploded = false;
+        audio.playWhoosh();
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 10) this.trail.shift();
+
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.045; // slight gravity curve
+
+        if (this.y <= this.targetY || this.vy >= -1.2) {
+          this.explode();
+          return false;
+        }
+        return true;
+      }
+
+      draw(ctx) {
+        if (this.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(this.trail[0].x, this.trail[0].y);
+          for (let i = 1; i < this.trail.length; i++) {
+            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+          }
+          ctx.strokeStyle = "rgba(255, 224, 130, 0.75)";
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#fff8dc";
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, 2.8, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(animate);
+
+      explode() {
+        this.exploded = true;
+        const styles = ["chrysanthemum", "doubleRing", "willowGlitter"];
+        const style = styles[Math.floor(Math.random() * styles.length)];
+        spawnBurst(this.x, this.y, this.palette, style);
+        flashes.push({
+          x: this.x,
+          y: this.y,
+          radius: 110 + Math.random() * 55,
+          alpha: 0.42,
+          color: this.palette[0]
+        });
+        audio.playBoom(style === "doubleRing" ? 1.15 : 0.85 + Math.random() * 0.35);
+      }
     }
-    animate();
+
+    function spawnRocket(targetX, targetY) {
+      if (rockets.length > 12) return;
+      rockets.push(new Rocket(targetX, targetY));
+    }
+
+    function spawnBurst(x, y, palette, style) {
+      const c1 = palette[0];
+      const c2 = palette[1] || palette[0];
+      const c3 = palette[2] || c1;
+
+      if (style === "doubleRing") {
+        const outerCount = 46;
+        for (let i = 0; i < outerCount; i++) {
+          const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.06;
+          const speed = 4.2 + Math.random() * 1.4;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.011 + Math.random() * 0.008,
+            gravity: 0.055,
+            drag: 0.968,
+            size: 2.3 + Math.random() * 1.5,
+            color: i % 2 === 0 ? c1 : c2,
+            glitter: true,
+            prevX: x,
+            prevY: y
+          });
+        }
+        const innerCount = 24;
+        for (let i = 0; i < innerCount; i++) {
+          const angle = (Math.PI * 2 * i) / innerCount;
+          const speed = 2.1 + Math.random() * 0.9;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.008,
+            gravity: 0.05,
+            drag: 0.96,
+            size: 2.2 + Math.random() * 1.1,
+            color: c3,
+            glitter: false,
+            prevX: x,
+            prevY: y
+          });
+        }
+      } else if (style === "willowGlitter") {
+        const count = 52;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.4 + Math.random() * 4.4;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.008 + Math.random() * 0.006,
+            gravity: 0.085,
+            drag: 0.955,
+            size: 2.1 + Math.random() * 1.6,
+            color: i % 3 === 0 ? "#fff176" : "#ffd54f",
+            glitter: true,
+            prevX: x,
+            prevY: y
+          });
+        }
+      } else {
+        // chrysanthemum
+        const count = 48 + Math.floor(Math.random() * 22);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.1;
+          const speed = 2.0 + Math.random() * 4.2;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.009,
+            gravity: 0.058,
+            drag: 0.964,
+            size: 2.0 + Math.random() * 1.8,
+            color: palette[i % palette.length],
+            glitter: Math.random() > 0.55,
+            prevX: x,
+            prevY: y
+          });
+        }
+      }
+
+      if (fwParticles.length > 900) {
+        fwParticles.splice(0, fwParticles.length - 900);
+      }
+    }
+
+    function launchSalvo(count = 5) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const tx = window.innerWidth * (0.14 + (0.72 * i) / Math.max(1, count - 1)) + (Math.random() - 0.5) * 40;
+          const ty = window.innerHeight * (0.15 + Math.random() * 0.28);
+          spawnRocket(tx, ty);
+        }, i * 240);
+      }
+    }
+
+    // Tự động bắn pháo hoa liên tục (tạm dừng khi ẩn tab)
+    let nextLaunchTimer = null;
+    function scheduleAutoLaunch() {
+      const baseMin = isNewYear ? 450 : 900;
+      const baseSpan = isNewYear ? 550 : 800;
+      const delay = baseMin + Math.random() * baseSpan;
+      nextLaunchTimer = setTimeout(() => {
+        if (!document.hidden) {
+          spawnRocket();
+          if (Math.random() < (isNewYear ? 0.55 : 0.28)) {
+            setTimeout(() => { if (!document.hidden) spawnRocket(); }, 220 + Math.random() * 200);
+          }
+        }
+        scheduleAutoLaunch();
+      }, delay);
+    }
+
+    // Bắn ngay 2 quả chào mừng khi vừa mở trang
+    setTimeout(() => { if (!document.hidden) spawnRocket(window.innerWidth * 0.24, window.innerHeight * 0.24); }, 350);
+    setTimeout(() => { if (!document.hidden) spawnRocket(window.innerWidth * 0.76, window.innerHeight * 0.22); }, 900);
+    scheduleAutoLaunch();
+
+    function animateFireworks() {
+      // Fade nhẹ tạo vệt sáng đuôi pháo hoa mượt mà trên nền đỏ
+      fwCtx.globalCompositeOperation = "destination-out";
+      fwCtx.fillStyle = "rgba(0, 0, 0, 0.22)";
+      fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+      fwCtx.globalCompositeOperation = "lighter";
+
+      // Flash glow khi nổ
+      flashes = flashes.filter((f) => f.alpha > 0.015);
+      for (const f of flashes) {
+        const grad = fwCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+        grad.addColorStop(0, f.color);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        fwCtx.globalAlpha = f.alpha;
+        fwCtx.fillStyle = grad;
+        fwCtx.beginPath();
+        fwCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        fwCtx.fill();
+        f.alpha *= 0.86;
+      }
+
+      // Tên lửa bay lên
+      fwCtx.globalAlpha = 1;
+      rockets = rockets.filter((r) => {
+        const alive = r.update();
+        if (alive) r.draw(fwCtx);
+        return alive;
+      });
+
+      // Hạt pháo hoa bung nở
+      fwParticles = fwParticles.filter((p) => p.alpha > 0.025);
+      for (const p of fwParticles) {
+        p.prevX = p.x;
+        p.prevY = p.y;
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        // Vẽ tia sáng đuôi
+        fwCtx.globalAlpha = p.alpha * 0.85;
+        fwCtx.strokeStyle = p.color;
+        fwCtx.lineWidth = p.size * 0.9;
+        fwCtx.beginPath();
+        fwCtx.moveTo(p.prevX, p.prevY);
+        fwCtx.lineTo(p.x, p.y);
+        fwCtx.stroke();
+
+        // Đầu tia + lấp lánh crackle
+        if (p.glitter && Math.random() < 0.25) {
+          fwCtx.globalAlpha = Math.min(1, p.alpha * 1.4);
+          fwCtx.fillStyle = "#ffffff";
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size * 1.15, 0, Math.PI * 2);
+          fwCtx.fill();
+        } else {
+          fwCtx.globalAlpha = p.alpha;
+          fwCtx.fillStyle = p.color;
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+          fwCtx.fill();
+        }
+      }
+
+      fwCtx.globalCompositeOperation = "source-over";
+      fwCtx.globalAlpha = 1;
+      requestAnimationFrame(animateFireworks);
+    }
+
+    // =========================================================================
+    // 3. Hoa mai vàng rơi & tia lửa pháo nổ trên canvas#blossoms
+    // =========================================================================
+    const blCanvas = document.getElementById("blossoms");
+    const blCtx = blCanvas.getContext("2d");
+
+    let blossoms = [];
+    let crackerSparks = [];
+
+    function createBlossom(randomY = false) {
+      const w = blCanvas.width || window.innerWidth;
+      const h = blCanvas.height || window.innerHeight;
+      const isFullFlower = Math.random() < 0.6;
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : -25 - Math.random() * 40,
+        size: isFullFlower ? 7 + Math.random() * 6 : 5 + Math.random() * 5,
+        speedY: 0.65 + Math.random() * 1.15,
+        swayAmp: 0.6 + Math.random() * 1.4,
+        swaySpeed: 0.012 + Math.random() * 0.018,
+        swayPhase: Math.random() * Math.PI * 2,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.032,
+        alpha: 0.65 + Math.random() * 0.33,
+        isFullFlower
+      };
+    }
+
+    function initBlossoms() {
+      const targetCount = window.innerWidth < 640 ? 20 : 32;
+      blossoms = [];
+      for (let i = 0; i < targetCount; i++) {
+        blossoms.push(createBlossom(true));
+      }
+    }
+
+    function spawnCrackerSparks(side = "both", power = 1) {
+      const w = blCanvas.width;
+      const h = blCanvas.height;
+      const origins = [];
+      if (side === "left" || side === "both") {
+        origins.push({ x: 24 + Math.random() * 60, y: 120 + Math.random() * (h * 0.55) });
+      }
+      if (side === "right" || side === "both") {
+        origins.push({ x: w - 24 - Math.random() * 60, y: 120 + Math.random() * (h * 0.55) });
+      }
+      const colors = ["#ff4d4f", "#ffd54f", "#ff9800", "#fff3bf", "#ff2a2a"];
+      for (const o of origins) {
+        const count = Math.floor(14 * power);
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (2.2 + Math.random() * 5.2) * Math.min(1.5, power);
+          crackerSparks.push({
+            x: o.x,
+            y: o.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            alpha: 1,
+            decay: 0.025 + Math.random() * 0.025,
+            size: 2.2 + Math.random() * 3.2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            isPaper: Math.random() < 0.35
+          });
+        }
+      }
+    }
+
+    function drawMaiFlower(ctx, size) {
+      // 5 cánh hoa mai vàng
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI * 2 * i) / 5);
+        ctx.fillStyle = i % 2 === 0 ? "#ffd43b" : "#fcc419";
+        ctx.beginPath();
+        ctx.ellipse(0, -size * 0.62, size * 0.42, size * 0.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      // Nhụy đỏ cam ở giữa
+      ctx.fillStyle = "#d9480f";
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#fff3bf";
+      for (let i = 0; i < 5; i++) {
+        const a = (Math.PI * 2 * i) / 5;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * size * 0.38, Math.sin(a) * size * 0.38, size * 0.09, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawMaiPetal(ctx, size) {
+      ctx.fillStyle = "#ffd43b";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size * 0.52, size * 0.85, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255, 243, 191, 0.55)";
+      ctx.beginPath();
+      ctx.ellipse(0, -size * 0.22, size * 0.24, size * 0.38, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function animateBlossoms() {
+      blCtx.clearRect(0, 0, blCanvas.width, blCanvas.height);
+
+      // Hoa mai vàng rơi
+      for (let i = 0; i < blossoms.length; i++) {
+        const b = blossoms[i];
+        b.swayPhase += b.swaySpeed;
+        b.x += Math.sin(b.swayPhase) * b.swayAmp;
+        b.y += b.speedY;
+        b.rotation += b.rotSpeed;
+
+        if (b.y > blCanvas.height + 26 || b.x < -40 || b.x > blCanvas.width + 40) {
+          blossoms[i] = createBlossom(false);
+          continue;
+        }
+
+        blCtx.save();
+        blCtx.translate(b.x, b.y);
+        blCtx.rotate(b.rotation);
+        blCtx.globalAlpha = b.alpha;
+        if (b.isFullFlower) {
+          drawMaiFlower(blCtx, b.size);
+        } else {
+          drawMaiPetal(blCtx, b.size);
+        }
+        blCtx.restore();
+      }
+
+      // Tia lửa & xác pháo đỏ khi đốt tràng pháo
+      crackerSparks = crackerSparks.filter((s) => s.alpha > 0.03);
+      for (const s of crackerSparks) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += s.isPaper ? 0.09 : 0.14;
+        s.vx *= 0.97;
+        s.alpha -= s.decay;
+
+        blCtx.save();
+        blCtx.globalAlpha = s.alpha;
+        blCtx.fillStyle = s.color;
+        if (s.isPaper) {
+          blCtx.translate(s.x, s.y);
+          blCtx.rotate(s.x * 0.12);
+          blCtx.fillRect(-s.size, -s.size * 0.55, s.size * 2, s.size * 1.1);
+        } else {
+          blCtx.beginPath();
+          blCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          blCtx.fill();
+        }
+        blCtx.restore();
+      }
+
+      blCtx.globalAlpha = 1;
+      requestAnimationFrame(animateBlossoms);
+    }
+
+    // =========================================================================
+    // 4. Tương tác người dùng & mở khóa âm thanh trình duyệt
+    // =========================================================================
+    let welcomePlayed = false;
+
+    async function handleFirstGesture(e) {
+      if (e && e.target && e.target.closest("#btn-sound")) return;
+      if (audio.audioReady || audio.userMuted) return;
+      const unlocked = await audio.unlock(false);
+      if (unlocked && !welcomePlayed) {
+        welcomePlayed = true;
+        audio.playBoom(1.0);
+        spawnRocket(window.innerWidth * 0.5, window.innerHeight * 0.24);
+      }
+    }
+
+    document.addEventListener("pointerdown", handleFirstGesture, { passive: true });
+    document.addEventListener("keydown", handleFirstGesture, { passive: true });
+
+    elAudioHint.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const unlocked = await audio.unlock(true);
+      if (unlocked) {
+        welcomePlayed = true;
+        audio.playBoom(1.05);
+        launchSalvo(3);
+      }
+    });
+
+    btnSound.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const wasReady = audio.audioReady;
+      const isNowOn = await audio.toggleMute();
+      if (isNowOn && !wasReady) {
+        welcomePlayed = true;
+        audio.playBoom(1.05);
+        spawnRocket(window.innerWidth * 0.5, window.innerHeight * 0.22);
+      }
+    });
+
+    btnSalvo.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (!audio.userMuted && !audio.audioReady) {
+        await audio.unlock(false);
+        welcomePlayed = true;
+      }
+      launchSalvo(5);
+    });
+
+    btnFirecracker.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (!audio.userMuted && !audio.audioReady) {
+        await audio.unlock(false);
+        welcomePlayed = true;
+      }
+      audio.playFirecrackerString(spawnCrackerSparks);
+    });
+
+    // Chạm/click bất kỳ đâu ngoài nút để bắn pháo hoa ngay tại vị trí đó
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button") || e.target.closest("#audio-hint")) return;
+      spawnRocket(e.clientX, Math.min(e.clientY, window.innerHeight * 0.72));
+    });
+
+    window.addEventListener("resize", resizeCanvases);
+    resizeCanvases();
+    updateAudioUI();
+    animateFireworks();
+    animateBlossoms();
   </script>
 </body>
 </html>
